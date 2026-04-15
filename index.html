@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>studio barcaffe — Bar & Kafić</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0E0C0A;
+  --off-white: #F2EBE0;
+  --cream: #EDE4D6;
+  --orange: #D96A2A;
+  --amber: #C07830;
+  --mid: #7A6550;
+  --wood: #1E1510;
+  --card: #161210;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--off-white);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  background:rgba(14,12,10,0.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(242,235,224,0.05);
+  transition:background .3s;
+}
+
+.nav-logo-wrap{
+  background:transparent;
+  border-radius:50%;
+  padding:0;
+  width:60px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.nav-logo-wrap img{
+  height:55px;
+  width:55px;
+  object-fit:contain;
+  display:block;
+}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.hamburger{
+  width:40px;height:40px;border:1.5px solid rgba(242,235,224,0.18);
+  border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;background:transparent;
+}
+.hamburger span{width:15px;height:1.5px;background:var(--off-white);display:block;}
+.btn-cta{
+  background:var(--orange);color:white;border:none;
+  padding:10px 18px;border-radius:100px;
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;transition:background .2s;
+}
+.btn-cta:hover{background:var(--amber);}
+
+/* HERO */
+.hero{
+  margin-top:0;min-height:100svh;
+  position:relative;overflow:hidden;background:var(--black);
+}
+.hero-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0.45;
+  animation:hzoom 10s ease-out forwards;
+}
+@keyframes hzoom{from{transform:scale(1.1);}to{transform:scale(1);}}
+.hero-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,12,10,.4) 0%,transparent 45%,rgba(14,12,10,.9) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  min-height:100svh;padding:92px 20px 44px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-top{display:flex;justify-content:space-between;}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:60px;
+  line-height:1;display:block;
+  animation:fadeUp .7s ease .15s both;
+}
+.stat-lbl{
+  font-family:'Syne',sans-serif;font-size:8px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  opacity:.45;display:block;margin-top:3px;
+}
+.hero-center{text-align:center;}
+.hero-logo-badge{
+  background:transparent;border-radius:16px;
+  padding:14px 20px;display:inline-block;
+  margin:0 auto 18px;
+  animation:fadeUp .8s ease .3s both;
+}
+.hero-logo-badge img{
+  height:200px;
+  width:200px;
+  object-fit:contain;
+  display:block;
+}
+.hero-sub{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:18px;color:rgba(242,235,224,.55);
+  animation:fadeUp .8s ease .45s both;
+  letter-spacing:.5px;
+}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+.pill{
+  background:var(--orange);color:white;padding:12px 22px;
+  border-radius:100px;font-family:'Syne',sans-serif;font-weight:700;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:none;
+  animation:fadeUp .8s ease .55s both;transition:background .2s;
+}
+.pill:hover{background:var(--amber);}
+.scroll-hint{
+  color:rgba(242,235,224,.35);font-family:'Syne',sans-serif;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp .8s ease .65s both;
+}
+.sline{width:1px;height:34px;background:rgba(242,235,224,.2);animation:sp 2s ease infinite;}
+@keyframes sp{0%,100%{opacity:.2;}50%{opacity:.8;}}
+
+/* TICKER */
+.ticker{background:var(--orange);padding:12px 0;overflow:hidden;white-space:nowrap;}
+.t-track{display:inline-flex;animation:tick 22s linear infinite;}
+.t-item{
+  font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;
+  color:white;padding:0 26px;display:inline-flex;align-items:center;gap:12px;
+}
+.tdot{width:5px;height:5px;background:rgba(255,255,255,.45);border-radius:50%;flex-shrink:0;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+
+/* FILTER BAR */
+.fbar{
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  background:var(--card);padding:0 20px;
+  border-bottom:1px solid rgba(242,235,224,.05);
+}
+.fbar::-webkit-scrollbar{display:none;}
+.fi{
+  display:flex;flex-direction:column;padding:14px 0;
+  margin-right:28px;flex-shrink:0;cursor:pointer;position:relative;
+}
+.fi.on::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--orange);
+}
+.fi-n{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--off-white);
+}
+.fi-s{font-size:9px;color:rgba(242,235,224,.3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+
+/* VIBE */
+.vibe{padding:64px 20px;background:var(--black);display:flex;flex-direction:column;gap:32px;}
+.vibe-t{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,18vw,96px);
+  line-height:.88;letter-spacing:3px;color:var(--off-white);
+}
+.vibe-t em{color:var(--orange);font-style:normal;display:block;}
+.vibe-img{position:relative;border-radius:20px;overflow:hidden;height:300px;}
+.vibe-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.vibe-img:hover img{transform:scale(1.04);}
+.ftag{
+  position:absolute;border-radius:100px;padding:8px 14px;
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+.ftag.a{top:14px;left:14px;background:var(--card);color:var(--off-white);}
+.ftag.b{bottom:14px;right:14px;background:var(--orange);color:white;}
+.vibe-body p{font-size:14px;line-height:1.8;color:rgba(242,235,224,.45);max-width:360px;}
+.vcta{
+  display:inline-flex;align-items:center;gap:12px;
+  border:1.5px solid rgba(242,235,224,.15);
+  color:var(--off-white);padding:13px 20px;border-radius:100px;
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;margin-top:20px;cursor:pointer;
+  background:transparent;transition:all .2s;
+}
+.vcta:hover{border-color:var(--orange);color:var(--orange);}
+.varrow{
+  width:26px;height:26px;background:var(--orange);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;transition:all .2s;
+}
+.vcta:hover .varrow{background:var(--off-white);color:var(--orange);}
+
+/* MENU */
+.menu{padding:64px 20px;background:var(--wood);}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;}
+.st{
+  font-family:'Bebas Neue',sans-serif;font-size:52px;
+  letter-spacing:2px;line-height:.9;color:var(--off-white);
+}
+.st span{color:var(--orange);display:block;}
+.sall{
+  background:var(--orange);color:white;border:none;
+  padding:10px 16px;border-radius:100px;
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;transition:background .2s;flex-shrink:0;
+}
+.sall:hover{background:var(--amber);}
+.mgrid{display:flex;flex-direction:column;gap:2px;}
+.mc{
+  background:var(--card);border-radius:14px;overflow:hidden;
+  display:grid;grid-template-columns:108px 1fr;
+  cursor:pointer;transition:all .3s;
+}
+.mc:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.mc img{width:108px;height:108px;object-fit:cover;display:block;}
+.mc-i{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;}
+.mc-c{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,235,224,.3);}
+.mc-n{font-family:'Instrument Serif',serif;font-size:22px;color:var(--off-white);line-height:1.1;margin-top:3px;}
+.mc-d{font-size:11px;color:rgba(242,235,224,.38);line-height:1.5;margin-top:3px;}
+.mc-b{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.mc-p{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--off-white);}
+.mc-add{
+  width:30px;height:30px;background:var(--orange);color:white;
+  border-radius:50%;border:none;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s;
+}
+.mc-add:hover{background:var(--amber);}
+.mdiv{height:1px;background:rgba(242,235,224,.04);margin:0 4px;}
+
+/* WHY */
+.why{padding:64px 20px;background:var(--black);}
+.wt{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,15vw,84px);
+  letter-spacing:3px;line-height:.88;
+  color:var(--off-white);margin-bottom:40px;
+}
+.wt em{color:var(--orange);font-style:normal;}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.wc{
+  background:var(--card);border:1px solid rgba(242,235,224,.05);
+  border-radius:16px;padding:22px 18px;transition:all .3s;
+}
+.wc:hover{border-color:var(--orange);background:rgba(217,106,42,.07);}
+.wi{font-size:28px;margin-bottom:12px;display:block;}
+.wn{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:12px;
+  text-transform:uppercase;letter-spacing:1.5px;color:var(--off-white);margin-bottom:6px;
+}
+.wd{font-size:11px;line-height:1.65;color:rgba(242,235,224,.35);}
+
+/* GALLERY */
+.gal{padding:64px 20px 0;background:var(--black);}
+.galt{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,14vw,80px);
+  letter-spacing:3px;line-height:.88;color:var(--off-white);margin-bottom:32px;
+}
+.galt em{color:var(--orange);font-style:normal;}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--wood);margin:0 -20px;}
+.gg{overflow:hidden;position:relative;}
+.gg img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s ease;}
+.gg:hover img{transform:scale(1.07);}
+.gglbl{
+  position:absolute;bottom:10px;left:10px;
+  background:rgba(14,12,10,.65);backdrop-filter:blur(6px);
+  color:white;font-family:'Syne',sans-serif;font-size:8px;
+  letter-spacing:2px;text-transform:uppercase;padding:5px 10px;border-radius:100px;
+}
+
+/* HOURS */
+.hours{padding:64px 20px;background:var(--card);}
+.ht{font-family:'Instrument Serif',serif;font-style:italic;font-size:36px;color:var(--off-white);margin-bottom:32px;}
+.hr{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(242,235,224,.06);flex-wrap:wrap;gap:6px;}
+.hd{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--off-white);}
+.htime{font-family:'Instrument Serif',serif;font-size:22px;color:var(--off-white);}
+.hbadge{background:rgba(217,106,42,.2);color:var(--orange);padding:4px 10px;border-radius:100px;font-size:9px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.haddr{margin-top:32px;}
+.halbl{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,235,224,.28);margin-bottom:8px;}
+.haval{font-family:'Instrument Serif',serif;font-size:22px;color:var(--off-white);}
+.haph{font-size:13px;color:rgba(242,235,224,.38);margin-top:5px;}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid rgba(242,235,224,.05);padding:56px 20px 36px;}
+.fl-logo{
+  background:transparent;
+  border-radius:50%;
+  padding:0;
+  display:inline-block;
+  margin-bottom:10px;
+}
+.fl-logo img{
+  height:36px;
+  width:36px;
+  object-fit:contain;
+  display:block;
+}
+.ftag2{font-size:12px;color:rgba(242,235,224,.28);letter-spacing:1px;margin-bottom:36px;}
+.flinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:36px;}
+.flink{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(242,235,224,.38);text-decoration:none;padding:4px 0;transition:color .2s;}
+.flink:hover{color:var(--orange);}
+.fsoc{display:flex;gap:10px;margin-bottom:40px;}
+.fsb{width:40px;height:40px;border:1px solid rgba(242,235,224,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .2s;color:var(--off-white);text-decoration:none;}
+.fsb:hover{border-color:var(--orange);color:var(--orange);}
+.fbot{border-top:1px solid rgba(242,235,224,.05);padding-top:20px;}
+.fcopy{font-size:11px;color:rgba(242,235,224,.18);margin-bottom:4px;}
+.fad{font-size:11px;color:rgba(242,235,224,.28);}
+.main-logo{
+  width:220px;
+  height:220px;
+  object-fit:contain;
+}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.vis{opacity:1;transform:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* TABLET 640px */
+@media(min-width:640px){
+  nav{padding:16px 36px;}
+  .hero-content{padding:108px 36px 52px;}
+  .stat-num{font-size:80px;}
+  .hero-logo-badge img{height:220px;width:220px;}
+  .hero-sub{font-size:20px;}
+  .vibe{padding:80px 36px;flex-direction:row;gap:64px;align-items:center;}
+  .vibe-t{flex:1;}
+  .vibe-right{flex:1;display:flex;flex-direction:column;gap:24px;}
+  .vibe-img{height:360px;}
+  .menu{padding:80px 36px;}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .mdiv{display:none;}
+  .why{padding:80px 36px;}
+  .wgrid{grid-template-columns:repeat(2,1fr);gap:16px;}
+  .gal{padding:80px 36px 0;}
+  .ggrid{margin:0 -36px;}
+  .gg img{height:280px;}
+  .hours{padding:80px 36px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  footer{padding:72px 36px 44px;}
+  .flinks{grid-template-columns:repeat(4,auto);gap:20px;}
+}
+
+/* DESKTOP 1024px */
+@media(min-width:1024px){
+  nav{padding:18px 64px;}
+  .nav-logo-wrap img{height:32px;width:32px;}
+  .hero-content{padding:120px 64px 68px;}
+  .stat-num{font-size:100px;}
+  .hero-logo-badge img{height:260px;width:260px;}
+  .fbar{padding:0 64px;}
+  .fi{padding:18px 0;margin-right:44px;}
+  .vibe{padding:120px 64px;gap:100px;}
+  .vibe-img{height:440px;}
+  .menu{padding:100px 64px;}
+  .st{font-size:68px;}
+  .mgrid{grid-template-columns:repeat(3,1fr);gap:16px;}
+  .mc{grid-template-columns:1fr;}
+  .mc img{width:100%;height:200px;}
+  .mc-i{padding:20px;}
+  .mc-n{font-size:26px;}
+  .why{padding:100px 64px;}
+  .wgrid{grid-template-columns:repeat(4,1fr);gap:16px;}
+  .gal{padding:100px 64px 0;}
+  .ggrid{margin:0 -64px;grid-template-columns:repeat(3,1fr);}
+  .gg img{height:380px;}
+  .hours{padding:100px 64px;}
+  footer{padding:88px 64px 52px;}
+}
+
+/* LARGE 1400px */
+@media(min-width:1400px){
+  nav{padding:20px 88px;}
+  .hero-content{padding:130px 88px 76px;}
+  .vibe,.menu,.why,.gal,.hours{padding:120px 88px;}
+  .gal{padding-bottom:0;}
+  .ggrid{margin:0 -88px;}
+  footer{padding:100px 88px 56px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <div class="nav-logo-wrap">
+    <img src="logo.png" alt="Studio bar caffe"/>
+  </div>
+  <div class="nav-right">
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="slika_1.jpg" alt="studio barcaffe enterijer">
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <div class="hero-top">
+      <div>
+        <span class="stat-num">12</span>
+        <span class="stat-lbl">Signature<br>Koktela</span>
+      </div>
+      <div style="text-align:right">
+        <span class="stat-num">08</span>
+        <span class="stat-lbl">Specijalna<br>Kafa</span>
+      </div>
+    </div>
+    <div class="hero-center">
+      <div class="hero-logo-badge">
+        <img class="main-logo" src="logo.png" alt="Studio bar caffe"/>
+      </div>
+      <p class="hero-sub">Kafa i bar — na jednom mestu</p>
+    </div>
+    <div class="hero-bottom">
+      <a class="pill" href="#meni">Pogledaj meni</a>
+      <div class="scroll-hint">
+        <div class="sline"></div>
+        skrolaj
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="t-track">
+    <span class="t-item"><span class="tdot"></span>Espresso</span>
+    <span class="t-item"><span class="tdot"></span>Negroni</span>
+    <span class="t-item"><span class="tdot"></span>Flat White</span>
+    <span class="t-item"><span class="tdot"></span>Mojito</span>
+    <span class="t-item"><span class="tdot"></span>Cold Brew</span>
+    <span class="t-item"><span class="tdot"></span>Aperol Spritz</span>
+    <span class="t-item"><span class="tdot"></span>Cappuccino</span>
+    <span class="t-item"><span class="tdot"></span>Old Fashioned</span>
+    <span class="t-item"><span class="tdot"></span>Espresso</span>
+    <span class="t-item"><span class="tdot"></span>Negroni</span>
+    <span class="t-item"><span class="tdot"></span>Flat White</span>
+    <span class="t-item"><span class="tdot"></span>Mojito</span>
+    <span class="t-item"><span class="tdot"></span>Cold Brew</span>
+    <span class="t-item"><span class="tdot"></span>Aperol Spritz</span>
+    <span class="t-item"><span class="tdot"></span>Cappuccino</span>
+    <span class="t-item"><span class="tdot"></span>Old Fashioned</span>
+  </div>
+</div>
+
+<!-- VIBE -->
+<section class="vibe">
+  <h2 class="vibe-t reveal">VIŠE<br>OD<br><em>KAFIĆA.</em></h2>
+  <div class="vibe-right reveal">
+    <div class="vibe-img">
+      <img src="glavna slika.jpg" alt="Detalj" loading="lazy">
+      <span class="ftag a">☕ Specialty Kafa</span>
+      <span class="ftag b">🍸 Full Bar</span>
+    </div>
+    <div class="vibe-body">
+      <p>Od jutarnjeg espresa do večernjeg koktel sata — studio barcaffe je prostor gde se kafa i bar susreću. Lokalni sastojci, pažljivo birani, servisirani s ljubavlju i stilom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PONUDA & GALERIJA -->
+<section class="menu" id="meni">
+  <div class="sh reveal">
+    <h2 class="st">ŠTA<span>NUDIMO</span></h2>
+  </div>
+  <div class="mgrid reveal">
+
+    <div class="mc">
+      <img src="slika_3.jpg" alt="Espresso">
+      <div class="mc-i">
+        <span class="mc-c">☕ Kafa</span>
+        <div class="mc-n">Espresso</div>
+        <div class="mc-d">Intenzivan, crn, savršen</div>
+      </div>
+    </div>
+    <div class="mdiv"></div>
+
+    <div class="mc">
+      <img src="mojito.jpg" alt="Mojito">
+      <div class="mc-i">
+        <span class="mc-c">🍸 Koktel</span>
+        <div class="mc-n">Mojito</div>
+        <div class="mc-d">Rum, menta, limeta, soda</div>
+      </div>
+    </div>
+    <div class="mdiv"></div>
+
+    <div class="mc">
+      <img src="flat_white.jpg" alt="Flat White">
+      <div class="mc-i">
+        <span class="mc-c">☕ Kafa</span>
+        <div class="mc-n">Flat White</div>
+        <div class="mc-d">Double shot, svilenkasta mikropijena</div>
+      </div>
+    </div>
+    <div class="mdiv"></div>
+
+    <div class="mc">
+      <img src="negroni.jpg" alt="Negroni">
+      <div class="mc-i">
+        <span class="mc-c">🍸 Koktel</span>
+        <div class="mc-n">Negroni</div>
+        <div class="mc-d">Gin, Campari, slatki vermouth</div>
+      </div>
+    </div>
+    <div class="mdiv"></div>
+
+    <div class="mc">
+      <img src="cappuccino.jpg" alt="Cappuccino">
+      <div class="mc-i">
+        <span class="mc-c">☕ Kafa</span>
+        <div class="mc-n">Cappuccino</div>
+        <div class="mc-d">Klasik koji se uvek naručuje</div>
+      </div>
+    </div>
+    <div class="mdiv"></div>
+
+    <div class="mc">
+      <img src="cocktail.jpg" alt="Old Fashioned">
+      <div class="mc-i">
+        <span class="mc-c">🍸 Koktel</span>
+        <div class="mc-n">Old Fashioned</div>
+        <div class="mc-d">Bourbon, bitters, šećer</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- HOURS -->
+<section class="hours">
+  <div>
+    <h2 class="ht reveal">Radno<br>Vreme</h2>
+  </div>
+  <div class="reveal">
+    <div class="hr"><span class="hd">Ponedeljak – Četvrtak & Nedelja</span><span class="htime">08:00 – 23:00</span></div>
+    <div class="hr"><span class="hd">Petak – Subota</span><span class="htime">08:00 – 01:00</span></div>
+    <div class="haddr">
+      <div class="halbl">Lokacija</div>
+      <div class="haval">Železnička 42, Kruševac</div>
+      <div class="haph">Srbija</div>
+      <div class="haph">Rezervacije: 065/28-212-80</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl-logo"><img src="logo.png" alt="Studio bar caffe"/></div>
+  <div class="ftag2">Kafa + Bar. Uvek dobro.</div>
+  <div class="flinks">
+    <a class="flink" href="mailto:">Kontakt</a>
+    <a class="flink" href="https://www.instagram.com">Instagram</a>
+    <a class="flink" href="https://www.tiktok.com">TikTok</a>
+  </div>
+  <div class="fsoc">
+    <a class="fsb" href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+    <a class="fsb" href="https://www.tiktok.com/" aria-label="TikTok">♪</a>
+  </div>
+  <div class="fbot">
+    <p class="fcopy">© 2026 studio barcaffe. Sva prava zadržana.</p>
+    <p class="fad">Železnička 42, Kruševac, Srbija</p>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);} });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+document.querySelectorAll('.fi').forEach(f => {
+  f.addEventListener('click', () => {
+    document.querySelectorAll('.fi').forEach(x => x.classList.remove('on'));
+    f.classList.add('on');
+  });
+});
+
+document.querySelectorAll('.mc-add').forEach(b => {
+  b.addEventListener('click', e => {
+    e.stopPropagation();
+    b.textContent = '✓';
+    setTimeout(() => b.textContent = '+', 1200);
+  });
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('mainnav').style.background =
+    window.scrollY > 60 ? 'rgba(14,12,10,0.96)' : 'rgba(14,12,10,0.82)';
+});
+</script>
+</body>
+</html>
